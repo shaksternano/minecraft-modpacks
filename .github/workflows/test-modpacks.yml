@@ -78,10 +78,19 @@ jobs:
       # "<loader> <mc> <build>" and ends with "#", so the shell ignores the <mc> the
       # action adds after it. `mc` must stay a plain version: the action also uses it to
       # find the test mod release.
+      #
+      # -DMcRuntimeGameTest=false stops the test mod running every GameTest that mods
+      # register. Create ships its own GameTests, and some of them fail on a new world.
       - name: Launch client and load world
         # The action has no timeout of its own. Stop a hung client early enough for the
         # logs to be uploaded.
         timeout-minutes: 15
+        env:
+          # Minecraft 26.x opens its window with SDL3, which can't find a GLX visual it
+          # accepts on Xvfb and falls back to Vulkan. Mods like Iris and Voxy need OpenGL.
+          # Creating the OpenGL context through EGL works. Older versions use GLFW and
+          # ignore this.
+          SDL_VIDEO_FORCE_EGL: "1"
         uses: headlesshq/mc-runtime-test@5.1.0
         with:
           mc: ${{ matrix.minecraft }}
@@ -90,7 +99,7 @@ jobs:
           mc-runtime-test-version: 5.1.0
           java: ${{ matrix.java }}
           fabric-api: none
-          headlessmc-command: --jvm "-Xmx6G -Djava.awt.headless=true"
+          headlessmc-command: --jvm "-Xmx6G -Djava.awt.headless=true -DMcRuntimeGameTest=false"
 
       - name: Upload client logs
         if: always()

@@ -56,11 +56,6 @@ SHUTDOWN_TIMEOUT = 120
 # options.txt keys that mc-runtime-test appends for the client test.
 CLIENT_TEST_OPTIONS = ("onboardAccessibility", "pauseOnLostFocus")
 
-# Mods (by .pw.toml name) left out of the client test because they can't run on the CI runner.
-# On 26.x, OpenGL fails under Xvfb ("Couldn't find matching GLX visual"), and Voxy stops the game
-# from falling back to Vulkan, so the client hangs with no window. Voxy Server depends on Voxy.
-CLIENT_TEST_SKIPPED_MODS = ("voxy", "voxyserver")
-
 # Changing any of these reruns the test for every pack.
 TEST_FILES = (".github/scripts/test_modpack.py", ".github/workflows/test-modpacks.yml")
 UNSUP_ERROR_PATTERNS = ("Error while updating", "/ERROR]")
@@ -406,16 +401,6 @@ def cmd_install_client(args) -> None:
     game_dir = Path(args.game_dir).resolve()
     game_dir.mkdir(parents=True, exist_ok=True)
     install_pack(game_dir, args.pack, "client")
-
-    for name in CLIENT_TEST_SKIPPED_MODS:
-        metafile = PUBLIC_DIR / "modpacks" / args.pack / "mods" / f"{name}.pw.toml"
-        if not metafile.is_file():
-            continue
-        with open(metafile, "rb") as f:
-            jar = game_dir / "mods" / tomllib.load(f)["filename"]
-        if jar.is_file():
-            jar.unlink()
-            print(f"Left {jar.name} out of the client test", flush=True)
 
     # Shader packs on a software renderer take a very long time to compile, if they work at all.
     iris = game_dir / "config" / "iris.properties"
