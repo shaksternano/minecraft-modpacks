@@ -35,8 +35,9 @@ gitignore
 .DS_Store
 Thumbs.db
 
-# Other
-manifest.json
-
 # Modpack server test
 .server-test/
+
+# Other
+manifest.json
+scratch/
