@@ -3,12 +3,13 @@
 """Test modpacks by installing them with unsup.
 
 Usage:
-    python test_modpack.py matrix
+    python test_modpack.py matrix [--changed-since COMMIT]
     python test_modpack.py server <pack> [--timeout SECONDS] [--soak SECONDS] [--max-lag-warnings N]
     python test_modpack.py install-client <pack> <game-dir>
 
 `matrix` prints a JSON list of packs with their Minecraft version, loader and Java version, for a
-GitHub Actions matrix. `server` installs a pack onto a dedicated server and checks that it loads a
+GitHub Actions matrix. With --changed-since, it lists only the packs whose files changed since that
+commit, or every pack if the test itself changed or the changes can't be worked out. `server` installs a pack onto a dedicated server and checks that it loads a
 world, generates terrain, runs and shuts down cleanly. `install-client` installs a pack's client
 files into a game directory, for a client test to launch.
 
@@ -51,6 +52,9 @@ FORCELOAD_RE = re.compile(r"to be force loaded|already marked|No chunks were mar
 FORCELOAD_FROM, FORCELOAD_TO = -64, 63  # block coordinates: 8x8 chunks around the origin
 FORCELOAD_REGIONS = ("r.-1.-1.mca", "r.-1.0.mca", "r.0.-1.mca", "r.0.0.mca")
 SHUTDOWN_TIMEOUT = 120
+
+# Changing any of these reruns the test for every pack.
+TEST_FILES = (".github/scripts/test_modpack.py", ".github/workflows/test-modpacks.yml")
 UNSUP_ERROR_PATTERNS = ("Error while updating", "/ERROR]")
 
 
@@ -352,8 +356,28 @@ def headlessmc_build(loader: str, mc: str, version: str) -> str:
     return version
 
 
+def changed_packs(packs: list[str], since: str) -> list[str]:
+    """The packs with files changed between `since` and HEAD. All packs if that can't be worked out."""
+    if not since or set(since) == {"0"}:  # manual run, or a push that created the branch
+        print("No base commit; testing every pack", file=sys.stderr)
+        return packs
+    result = subprocess.run(
+        ["git", "diff", "--name-only", since, "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        print(f"Could not diff against {since}; testing every pack\n{result.stderr}", file=sys.stderr)
+        return packs
+    changed = result.stdout.splitlines()
+    if any(path in TEST_FILES for path in changed):
+        print("The test itself changed; testing every pack", file=sys.stderr)
+        return packs
+    return [pack for pack in packs if any(path.startswith(f"public/modpacks/{pack}/") for path in changed)]
+
+
 def cmd_matrix(args) -> None:
     packs = sorted(p.parent.name for p in (PUBLIC_DIR / "modpacks").glob("*/pack.toml"))
+    if args.changed_since is not None:
+        packs = changed_packs(packs, args.changed_since)
     matrix = []
     for pack in packs:
         versions = read_pack(pack)["versions"]
@@ -416,6 +440,7 @@ def main() -> None:
     sub = parser.add_subparsers(required=True)
 
     p = sub.add_parser("matrix", help="print the packs as a JSON list for a GitHub Actions matrix")
+    p.add_argument("--changed-since", metavar="COMMIT", help="only list packs with files changed since COMMIT")
     p.set_defaults(func=cmd_matrix)
 
     p = sub.add_parser("install-client", help="install the pack's client files into a game directory")

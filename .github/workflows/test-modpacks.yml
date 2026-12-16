@@ -20,25 +20,32 @@ concurrency:
 
 jobs:
   list:
-    name: List modpacks
+    name: List changed modpacks
     runs-on: ubuntu-latest
     outputs:
       packs: ${{ steps.list.outputs.packs }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the base commit is needed to see which packs changed
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      # Only packs whose files changed since the PR's base or the previous push are tested.
+      # Manual runs, and changes to the test script or this workflow, test every pack.
       - id: list
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.event.before || '' }}
         run: |
-          packs=$(python .github/scripts/test_modpack.py matrix)
+          packs=$(python .github/scripts/test_modpack.py matrix --changed-since "$BASE")
           echo "packs=$packs" >> "$GITHUB_OUTPUT"
           echo "$packs" | jq .
 
   client:
     needs: list
+    if: needs.list.outputs.packs != '[]'
     name: Client (${{ matrix.pack }})
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -95,6 +102,7 @@ jobs:
 
   server:
     needs: list
+    if: needs.list.outputs.packs != '[]'
     name: Server (${{ matrix.pack }})
     runs-on: ubuntu-latest
     timeout-minutes: 40
