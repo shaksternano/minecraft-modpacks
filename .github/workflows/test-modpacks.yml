@@ -1,0 +1,71 @@
+name: Test modpacks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/modpacks/**"
+      - ".github/scripts/test_modpack.py"
+      - ".github/workflows/test-modpacks.yml"
+  pull_request:
+    paths:
+      - "public/modpacks/**"
+      - ".github/scripts/test_modpack.py"
+      - ".github/workflows/test-modpacks.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      packs: ${{ steps.list.outputs.packs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          packs=$(find public/modpacks -mindepth 2 -maxdepth 2 -name pack.toml -printf '%h\n' \
+            | xargs -n1 basename | sort | jq -Rnc '[inputs]')
+          echo "packs=$packs" >> "$GITHUB_OUTPUT"
+          echo "Modpacks: $packs"
+
+  server:
+    needs: list
+    name: ${{ matrix.pack }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: ${{ fromJSON(needs.list.outputs.packs) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - id: java
+        run: echo "version=$(python .github/scripts/test_modpack.py java-version '${{ matrix.pack }}')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ steps.java.outputs.version }}
+
+      - name: Install pack and load world
+        run: python .github/scripts/test_modpack.py run '${{ matrix.pack }}'
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.pack }}
+          path: |
+            .server-test/${{ matrix.pack }}/unsup.log
+            .server-test/${{ matrix.pack }}/logs/
+            .server-test/${{ matrix.pack }}/crash-reports/
+          if-no-files-found: ignore

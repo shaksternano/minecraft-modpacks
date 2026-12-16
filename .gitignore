@@ -1,4 +1,4 @@
-dist
+dist/
 .wrangler
 .output
 .vercel
@@ -10,8 +10,14 @@ app.config.timestamp_*.js
 .env
 .env*.local
 
-# dependencies
-/node_modules
+# Dependencies
+node_modules/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
 
 # IDEs and editors
 .vscode/
@@ -31,3 +37,6 @@ Thumbs.db
 
 # Other
 manifest.json
+
+# Modpack server test
+.server-test/
