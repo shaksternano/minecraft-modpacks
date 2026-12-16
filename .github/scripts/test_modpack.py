@@ -4,7 +4,7 @@
 
 Usage:
     python test_modpack.py java-version <pack>
-    python test_modpack.py run <pack> [--timeout SECONDS]
+    python test_modpack.py run <pack> [--timeout SECONDS] [--soak SECONDS] [--max-lag-warnings N]
 
 The pack is served from the local checkout of public/, so the files under test are the ones in
 the working tree, not the ones deployed to modpacks.shakster.com.
@@ -40,6 +40,11 @@ USER_AGENT = "minecraft-modpacks-server-test"
 
 HTTP_PORT = 8765
 DONE_RE = re.compile(r'Done \([\d.,]+s\)! For help, type "help"')
+# Replies to "forceload add" for success and for chunks that were already forceloaded.
+FORCELOAD_RE = re.compile(r"to be force loaded|already marked|No chunks were marked")
+FORCELOAD_FROM, FORCELOAD_TO = -64, 63  # block coordinates: 8x8 chunks around the origin
+FORCELOAD_REGIONS = ("r.-1.-1.mca", "r.-1.0.mca", "r.0.-1.mca", "r.0.0.mca")
+SHUTDOWN_TIMEOUT = 120
 UNSUP_ERROR_PATTERNS = ("Error while updating", "/ERROR]")
 
 
@@ -186,7 +191,72 @@ def install_forge(server_dir: Path, mc: str, forge: str) -> list[str]:
     sys.exit("Could not find how to launch the server the Forge installer set up")
 
 
-def run_server(server_dir: Path, launch_args: list[str], timeout: int) -> None:
+class ServerProcess:
+    """A running server whose output is echoed and watched for specific lines."""
+
+    def __init__(self, cmd: list[str], cwd: Path):
+        self.proc = subprocess.Popen(
+            cmd, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+            errors="replace",
+        )
+        self.done = threading.Event()
+        self.forceloaded = threading.Event()
+        self.stopping = threading.Event()
+        self.lag_warnings = 0
+        self.reader = threading.Thread(target=self._pump, daemon=True)
+        self.reader.start()
+
+    def _pump(self) -> None:
+        for line in self.proc.stdout:
+            sys.stdout.write(line)
+            if DONE_RE.search(line):
+                self.done.set()
+            elif FORCELOAD_RE.search(line):
+                self.forceloaded.set()
+            elif "Can't keep up!" in line:
+                self.lag_warnings += 1
+            elif "Stopping server" in line:
+                self.stopping.set()
+        sys.stdout.flush()
+
+    def send(self, command: str) -> None:
+        print(f"> {command}", flush=True)
+        self.proc.stdin.write(command + "\n")
+        self.proc.stdin.flush()
+
+    def alive(self) -> bool:
+        return self.proc.poll() is None
+
+    def wait_for(self, event: threading.Event, timeout: float) -> bool:
+        """Wait for an event while the server is running. Returns False on timeout or server exit."""
+        deadline = time.monotonic() + timeout
+        while not event.is_set() and self.alive() and time.monotonic() < deadline:
+            event.wait(1)
+        return event.is_set()
+
+    def kill(self) -> None:
+        if self.alive():
+            self.proc.kill()
+            self.proc.wait()
+        self.reader.join(timeout=10)
+
+
+def print_crash_reports(server_dir: Path) -> bool:
+    crash_dir = server_dir / "crash-reports"
+    reports = sorted(crash_dir.glob("*.txt")) if crash_dir.is_dir() else []
+    for report in reports:
+        print(f"::group::{report.name}\n{report.read_text(errors='replace')}\n::endgroup::")
+    return bool(reports)
+
+
+def missing_region_files(server_dir: Path) -> list[str]:
+    # The forceloaded area covers chunks -4..3 on both axes, which spans these four region files.
+    # Where the overworld's region folder lives differs between versions, so search the whole world folder.
+    found = {path.name for path in (server_dir / "world").rglob("r.*.mca")}
+    return [name for name in FORCELOAD_REGIONS if name not in found]
+
+
+def run_server(server_dir: Path, launch_args: list[str], args) -> None:
     (server_dir / "eula.txt").write_text("eula=true\n")
     props = server_dir / "server.properties"
     if not props.exists():
@@ -194,42 +264,58 @@ def run_server(server_dir: Path, launch_args: list[str], timeout: int) -> None:
 
     cmd = ["java", "-Xms2G", "-Xmx8G", *launch_args, "nogui"]
     print(f"Starting server: {' '.join(cmd)}", flush=True)
-    proc = subprocess.Popen(
-        cmd, cwd=server_dir, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-        errors="replace",
-    )
+    server = ServerProcess(cmd, server_dir)
+    try:
+        check_server(server, server_dir, args)
+    finally:
+        server.kill()
 
-    done = threading.Event()
 
-    def pump() -> None:
-        for line in proc.stdout:
-            sys.stdout.write(line)
-            if DONE_RE.search(line) and not done.is_set():
-                done.set()
-                proc.stdin.write("stop\n")
-                proc.stdin.flush()
+def check_server(server: ServerProcess, server_dir: Path, args) -> None:
+    def fail(message: str) -> None:
+        print_crash_reports(server_dir)
+        if not server.alive():
+            message += f" (server exited with code {server.proc.returncode})"
+        sys.exit(message)
 
-    reader = threading.Thread(target=pump, daemon=True)
-    reader.start()
+    if not server.wait_for(server.done, args.timeout):
+        fail("Server never finished loading the world")
+    print("==> World loaded", flush=True)
 
-    deadline = time.monotonic() + timeout
-    while proc.poll() is None and time.monotonic() < deadline:
+    server.send(f"forceload add {FORCELOAD_FROM} {FORCELOAD_FROM} {FORCELOAD_TO} {FORCELOAD_TO}")
+    if not server.wait_for(server.forceloaded, 300):
+        fail("Server did not confirm the forceload command")
+
+    print(f"==> Letting the server run for {args.soak}s", flush=True)
+    lag_before = server.lag_warnings
+    deadline = time.monotonic() + args.soak
+    while server.alive() and time.monotonic() < deadline:
+        if print_crash_reports(server_dir):
+            fail("Server wrote a crash report while running")
         time.sleep(1)
+    if not server.alive():
+        fail("Server stopped by itself while running")
+    lag = server.lag_warnings - lag_before
+    if lag > args.max_lag_warnings:
+        fail(f"Server fell behind {lag} times while running (limit {args.max_lag_warnings})")
 
-    if proc.poll() is None:
-        if done.is_set():
-            print("Server loaded but did not stop within the timeout; killing it", flush=True)
-        proc.kill()
-        proc.wait()
-    reader.join(timeout=10)
+    server.send("stop")
+    if not server.wait_for(server.stopping, 60):
+        fail("Server did not start shutting down after stop")
+    try:
+        server.proc.wait(timeout=SHUTDOWN_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        fail(f"Server did not exit within {SHUTDOWN_TIMEOUT}s of stopping")
+    server.reader.join(timeout=10)
+    if server.proc.returncode != 0:
+        fail("Server did not shut down cleanly")
+    if print_crash_reports(server_dir):
+        fail("Server wrote a crash report")
 
-    if not done.is_set():
-        crash_dir = server_dir / "crash-reports"
-        for report in sorted(crash_dir.glob("*.txt")) if crash_dir.is_dir() else []:
-            print(f"::group::{report.name}\n{report.read_text(errors='replace')}\n::endgroup::")
-        reason = "timed out" if time.monotonic() >= deadline else f"exited with code {proc.returncode}"
-        sys.exit(f"Server never finished loading the world ({reason})")
-    print("Server loaded the world and shut down", flush=True)
+    missing = missing_region_files(server_dir)
+    if missing:
+        fail(f"Forceloaded terrain was not saved; missing region files: {', '.join(missing)}")
+    print(f"==> Server loaded the world, generated terrain, ran for {args.soak}s and shut down cleanly", flush=True)
 
 
 def cmd_java_version(args) -> None:
@@ -262,7 +348,7 @@ def cmd_run(args) -> None:
     finally:
         pack_server.shutdown()
 
-    run_server(server_dir, launch_args, args.timeout)
+    run_server(server_dir, launch_args, args)
 
 
 def main() -> None:
@@ -276,6 +362,11 @@ def main() -> None:
     p = sub.add_parser("run", help="install the pack on a server and check it loads a world")
     p.add_argument("pack")
     p.add_argument("--timeout", type=int, default=900, help="seconds to wait for the world to load")
+    p.add_argument("--soak", type=int, default=60, help="seconds to keep the server running after it loads")
+    p.add_argument(
+        "--max-lag-warnings", type=int, default=3,
+        help="most \"Can't keep up!\" warnings allowed while running (the server logs at most one every 15s)",
+    )
     p.set_defaults(func=cmd_run)
 
     args = parser.parse_args()
