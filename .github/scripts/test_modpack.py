@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 
-"""Install a modpack onto a dedicated server with unsup and check that the server loads a world.
+"""Test modpacks by installing them with unsup.
 
 Usage:
-    python test_modpack.py java-version <pack>
-    python test_modpack.py run <pack> [--timeout SECONDS] [--soak SECONDS] [--max-lag-warnings N]
+    python test_modpack.py matrix
+    python test_modpack.py server <pack> [--timeout SECONDS] [--soak SECONDS] [--max-lag-warnings N]
+    python test_modpack.py install-client <pack> <game-dir>
+
+`matrix` prints a JSON list of packs with their Minecraft version, loader and Java version, for a
+GitHub Actions matrix. `server` installs a pack onto a dedicated server and checks that it loads a
+world, generates terrain, runs and shuts down cleanly. `install-client` installs a pack's client
+files into a game directory, for a client test to launch.
 
 The pack is served from the local checkout of public/, so the files under test are the ones in
 the working tree, not the ones deployed to modpacks.shakster.com.
@@ -101,14 +107,14 @@ def start_pack_server() -> PackServer:
     return server
 
 
-def write_unsup_ini(server_dir: Path, pack: str) -> None:
+def write_unsup_ini(game_dir: Path, pack: str, env: str) -> None:
     original = (PUBLIC_DIR / "modpacks" / pack / "unsup.ini").read_text()
     source = f"http://127.0.0.1:{HTTP_PORT}/modpacks/{pack}/pack.toml"
     lines = [line for line in original.splitlines() if not re.match(r"\s*(source|behavior|force_env|no_gui)\s*=", line)]
     # Top-level keys must come before any [section] header.
     first_section = next((i for i, line in enumerate(lines) if line.strip().startswith("[")), len(lines))
-    overrides = [f"source={source}", "behavior=auto", "force_env=server", "no_gui=true"]
-    (server_dir / "unsup.ini").write_text("\n".join(lines[:first_section] + overrides + lines[first_section:]) + "\n")
+    overrides = [f"source={source}", "behavior=auto", f"force_env={env}", "no_gui=true"]
+    (game_dir / "unsup.ini").write_text("\n".join(lines[:first_section] + overrides + lines[first_section:]) + "\n")
 
 
 def download_unsup() -> Path:
@@ -127,20 +133,26 @@ def download_unsup() -> Path:
     return unsup_jar
 
 
-def run_unsup(server_dir: Path) -> None:
+def install_pack(game_dir: Path, pack: str, env: str) -> None:
+    """Install the pack's files for env ("server" or "client") into game_dir with unsup."""
     unsup_jar = download_unsup()
-    print("::group::unsup", flush=True)
-    result = subprocess.run(["java", "-jar", str(unsup_jar), "server"], cwd=server_dir)
-    print("::endgroup::", flush=True)
+    write_unsup_ini(game_dir, pack, env)
+    pack_server = start_pack_server()
+    try:
+        print(f"::group::unsup ({env})", flush=True)
+        result = subprocess.run(["java", "-jar", str(unsup_jar), env], cwd=game_dir)
+        print("::endgroup::", flush=True)
+    finally:
+        pack_server.shutdown()
     if result.returncode != 0:
         sys.exit(f"unsup exited with code {result.returncode}")
     # unsup logs update failures and carries on with exit code 0, so check its log as well.
-    unsup_log = (server_dir / "unsup.log").read_text(errors="replace")
+    unsup_log = (game_dir / "unsup.log").read_text(errors="replace")
     errors = [line for line in unsup_log.splitlines() if any(p in line for p in UNSUP_ERROR_PATTERNS)]
     if errors:
         print("\n".join(errors))
         sys.exit("unsup reported errors while installing the pack")
-    if not (server_dir / "mods").is_dir():
+    if not (game_dir / "mods").is_dir():
         sys.exit("unsup finished but no mods/ directory was created")
 
 
@@ -318,11 +330,66 @@ def check_server(server: ServerProcess, server_dir: Path, args) -> None:
     print(f"==> Server loaded the world, generated terrain, ran for {args.soak}s and shut down cleanly", flush=True)
 
 
-def cmd_java_version(args) -> None:
-    print(java_version(read_pack(args.pack)["versions"]["minecraft"]))
+def pack_loader(versions: dict) -> str:
+    for loader in ("fabric", "neoforge", "forge"):
+        if loader in versions:
+            return loader
+    sys.exit(f"Unsupported loader in pack.toml [versions]: {sorted(versions)}")
 
 
-def cmd_run(args) -> None:
+def headlessmc_build(loader: str, mc: str, version: str) -> str:
+    """The build name HeadlessMC uses for a loader version in `version install <loader> <mc> <build>`.
+
+    Fabric and Forge builds are the loader version. NeoForge builds drop the Minecraft version from
+    the start (21.1.236 on 1.21.1 is build 236), following HeadlessMC's NeoForgeVersionService.
+    """
+    if loader != "neoforge":
+        return version
+    if version.startswith(mc):
+        return version[len(mc) + 1:]
+    if ("1." + version).startswith(mc):
+        return version[len(mc) - 1:]
+    return version
+
+
+def cmd_matrix(args) -> None:
+    packs = sorted(p.parent.name for p in (PUBLIC_DIR / "modpacks").glob("*/pack.toml"))
+    matrix = []
+    for pack in packs:
+        versions = read_pack(pack)["versions"]
+        mc = versions["minecraft"]
+        loader = pack_loader(versions)
+        matrix.append({
+            "pack": pack,
+            "minecraft": mc,
+            "loader": loader,
+            "loader_version": versions[loader],
+            "headlessmc_build": headlessmc_build(loader, mc, versions[loader]),
+            "java": java_version(mc),
+        })
+    print(json.dumps(matrix))
+
+
+def cmd_install_client(args) -> None:
+    game_dir = Path(args.game_dir).resolve()
+    game_dir.mkdir(parents=True, exist_ok=True)
+    install_pack(game_dir, args.pack, "client")
+
+    # Shader packs on a software renderer take a very long time to compile, if they work at all.
+    iris = game_dir / "config" / "iris.properties"
+    if iris.is_file():
+        text = re.sub(r"(?m)^enableShaders=.*$", "enableShaders=false", iris.read_text())
+        iris.write_text(text if "enableShaders=" in text else text.rstrip("\n") + "\nenableShaders=false\n")
+        print("Disabled shaders in config/iris.properties", flush=True)
+
+    # The client test appends to options.txt, so it must end with a newline.
+    options = game_dir / "options.txt"
+    if options.is_file() and not options.read_text().endswith("\n"):
+        with open(options, "a") as f:
+            f.write("\n")
+
+
+def cmd_server(args) -> None:
     versions = read_pack(args.pack)["versions"]
     mc = versions["minecraft"]
     server_dir = WORK_DIR / args.pack
@@ -330,24 +397,17 @@ def cmd_run(args) -> None:
         shutil.rmtree(server_dir)
     server_dir.mkdir(parents=True)
 
-    print(f"==> Testing {args.pack} (Minecraft {mc}, {', '.join(f'{k} {v}' for k, v in versions.items() if k != 'minecraft')})")
+    print(f"==> Testing {args.pack} server (Minecraft {mc}, {', '.join(f'{k} {v}' for k, v in versions.items() if k != 'minecraft')})")
 
-    if "fabric" in versions:
+    loader = pack_loader(versions)
+    if loader == "fabric":
         launch_args = ["-jar", *install_fabric(server_dir, mc, versions["fabric"])]
-    elif "neoforge" in versions:
+    elif loader == "neoforge":
         launch_args = install_neoforge(server_dir, versions["neoforge"])
-    elif "forge" in versions:
-        launch_args = install_forge(server_dir, mc, versions["forge"])
     else:
-        sys.exit(f"Unsupported loader in pack.toml [versions]: {sorted(versions)}")
+        launch_args = install_forge(server_dir, mc, versions["forge"])
 
-    write_unsup_ini(server_dir, args.pack)
-    pack_server = start_pack_server()
-    try:
-        run_unsup(server_dir)
-    finally:
-        pack_server.shutdown()
-
+    install_pack(server_dir, args.pack, "server")
     run_server(server_dir, launch_args, args)
 
 
@@ -355,11 +415,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(required=True)
 
-    p = sub.add_parser("java-version", help="print the Java major version the pack's Minecraft version needs")
-    p.add_argument("pack")
-    p.set_defaults(func=cmd_java_version)
+    p = sub.add_parser("matrix", help="print the packs as a JSON list for a GitHub Actions matrix")
+    p.set_defaults(func=cmd_matrix)
 
-    p = sub.add_parser("run", help="install the pack on a server and check it loads a world")
+    p = sub.add_parser("install-client", help="install the pack's client files into a game directory")
+    p.add_argument("pack")
+    p.add_argument("game_dir")
+    p.set_defaults(func=cmd_install_client)
+
+    p = sub.add_parser("server", help="install the pack on a server and check it loads a world")
     p.add_argument("pack")
     p.add_argument("--timeout", type=int, default=900, help="seconds to wait for the world to load")
     p.add_argument("--soak", type=int, default=60, help="seconds to keep the server running after it loads")
@@ -367,7 +431,7 @@ def main() -> None:
         "--max-lag-warnings", type=int, default=3,
         help="most \"Can't keep up!\" warnings allowed while running (the server logs at most one every 15s)",
     )
-    p.set_defaults(func=cmd_run)
+    p.set_defaults(func=cmd_server)
 
     args = parser.parse_args()
     args.func(args)
