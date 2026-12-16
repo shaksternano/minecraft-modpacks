@@ -69,6 +69,20 @@ jobs:
       - name: Install pack client files
         run: python .github/scripts/test_modpack.py install-client '${{ matrix.pack }}' run
 
+      # Needed for SDL_VIDEO_FORCE_EGL below. The runner and mc-runtime-test install Mesa's
+      # GL and Vulkan drivers, but not EGL.
+      - name: Install EGL
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -y
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y libegl1 libegl-mesa0
+
+      # Some packs' clients pass the test but never exit afterwards, so the launch step would
+      # run until its timeout. The watchdog runs in the background for the rest of the job.
+      # Once the test has passed, it gives the game 2 minutes to exit, then saves a thread
+      # dump and kills it.
+      - name: Start client exit watchdog
+        run: nohup python -u .github/scripts/test_modpack.py client-watchdog run > run/watchdog.log 2>&1 &
+
       # Launches the client under Xvfb with software rendering. Its test mod creates a
       # singleplayer world, waits for the player to tick for about 5 seconds, then quits.
       #
@@ -85,6 +99,9 @@ jobs:
         # The action has no timeout of its own. Stop a hung client early enough for the
         # logs to be uploaded.
         timeout-minutes: 15
+        # A game killed by the watchdog makes this step fail, so the next step decides
+        # whether the test passed.
+        continue-on-error: true
         env:
           # Minecraft 26.x opens its window with SDL3, which can't find a GLX visual it
           # accepts on Xvfb and falls back to Vulkan. Mods like Iris and Voxy need OpenGL.
@@ -101,6 +118,9 @@ jobs:
           fabric-api: none
           headlessmc-command: --jvm "-Xmx6G -Djava.awt.headless=true -DMcRuntimeGameTest=false"
 
+      - name: Check client loaded into a world
+        run: python .github/scripts/test_modpack.py check-client run
+
       - name: Upload client logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -108,6 +128,7 @@ jobs:
           name: client-logs-${{ matrix.pack }}
           path: |
             run/unsup.log
+            run/watchdog.log
             run/logs/
             run/crash-reports/
           if-no-files-found: ignore

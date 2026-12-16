@@ -6,12 +6,20 @@ Usage:
     python test_modpack.py matrix [--changed-since COMMIT]
     python test_modpack.py server <pack> [--timeout SECONDS] [--soak SECONDS] [--max-lag-warnings N]
     python test_modpack.py install-client <pack> <game-dir>
+    python test_modpack.py client-watchdog <game-dir> [--exit-grace SECONDS]
+    python test_modpack.py check-client <game-dir>
 
 `matrix` prints a JSON list of packs with their Minecraft version, loader and Java version, for a
 GitHub Actions matrix. With --changed-since, it lists only the packs whose files changed since that
-commit, or every pack if the test itself changed or the changes can't be worked out. `server` installs a pack onto a dedicated server and checks that it loads a
-world, generates terrain, runs and shuts down cleanly. `install-client` installs a pack's client
-files into a game directory, for a client test to launch.
+commit, or every pack if the test itself changed or the changes can't be worked out.
+
+`server` installs a pack onto a dedicated server and checks that it loads a world, generates
+terrain, runs and shuts down cleanly.
+
+`install-client` installs a pack's client files into a game directory, for mc-runtime-test to
+launch. `client-watchdog` runs alongside the client and, once the test has passed, kills a game
+that doesn't exit by itself, after saving a thread dump. `check-client` then decides from the game
+log whether the client test passed. Both only work on Linux.
 
 The pack is served from the local checkout of public/, so the files under test are the ones in
 the working tree, not the ones deployed to modpacks.shakster.com.
@@ -52,6 +60,11 @@ FORCELOAD_RE = re.compile(r"to be force loaded|already marked|No chunks were mar
 FORCELOAD_FROM, FORCELOAD_TO = -64, 63  # block coordinates: 8x8 chunks around the origin
 FORCELOAD_REGIONS = ("r.-1.-1.mca", "r.-1.0.mca", "r.0.-1.mca", "r.0.0.mca")
 SHUTDOWN_TIMEOUT = 120
+
+# mc-runtime-test's test mod logs this once the player has loaded into the world and ticked.
+CLIENT_PASSED_LINE = "Successfully finished."
+# Written to the game directory when the watchdog had to kill a game that didn't exit.
+CLIENT_KILLED_MARKER = ".client-test-killed"
 
 # options.txt keys that mc-runtime-test appends for the client test.
 CLIENT_TEST_OPTIONS = ("onboardAccessibility", "pauseOnLostFocus")
@@ -421,6 +434,68 @@ def cmd_install_client(args) -> None:
         options.write_text("\n".join(lines) + "\n")
 
 
+def client_passed(game_dir: Path) -> bool:
+    log = game_dir / "logs" / "latest.log"
+    return log.is_file() and CLIENT_PASSED_LINE in log.read_text(errors="replace")
+
+
+def game_pids(game_dir: Path) -> list[int]:
+    """PIDs of the game's Java process: run in game_dir or passed it as --gameDir, unlike HeadlessMC."""
+    pids = []
+    for proc in Path("/proc").iterdir():
+        if not proc.name.isdigit() or int(proc.name) == os.getpid():
+            continue
+        try:
+            cmdline = (proc / "cmdline").read_bytes().split(b"\0")
+            if not cmdline or not cmdline[0].endswith(b"java"):
+                continue
+            if Path(os.readlink(proc / "cwd")) == game_dir or os.fsencode(game_dir) in cmdline:
+                pids.append(int(proc.name))
+        except OSError:
+            continue
+    return pids
+
+
+def cmd_client_watchdog(args) -> None:
+    game_dir = Path(args.game_dir).resolve()
+    while not client_passed(game_dir):
+        time.sleep(5)
+    print(f"Client test passed; giving the game {args.exit_grace}s to exit", flush=True)
+    deadline = time.monotonic() + args.exit_grace
+    while game_pids(game_dir) and time.monotonic() < deadline:
+        time.sleep(5)
+    pids = game_pids(game_dir)
+    if not pids:
+        return
+    jcmd = Path(os.environ.get("JAVA_HOME", ""), "bin", "jcmd")
+    with open(game_dir / "logs" / "thread-dump.txt", "w") as out:
+        for pid in pids:
+            try:
+                subprocess.run(
+                    [str(jcmd) if jcmd.is_file() else "jcmd", str(pid), "Thread.print"],
+                    stdout=out, stderr=out, timeout=60,
+                )
+            except (OSError, subprocess.TimeoutExpired) as e:
+                out.write(f"Could not dump threads of {pid}: {e}\n")
+    for pid in pids:
+        os.kill(pid, 9)
+    (game_dir / CLIENT_KILLED_MARKER).touch()
+    print("Game didn't exit; killed it and saved a thread dump to logs/thread-dump.txt", flush=True)
+
+
+def cmd_check_client(args) -> None:
+    game_dir = Path(args.game_dir).resolve()
+    if not client_passed(game_dir):
+        print_crash_reports(game_dir)
+        sys.exit(f'The client never logged "{CLIENT_PASSED_LINE}", so it didn\'t load into a world')
+    if (game_dir / CLIENT_KILLED_MARKER).exists():
+        print(
+            "::warning::The client loaded a world but didn't exit afterwards, so it was killed. "
+            "logs/thread-dump.txt in the uploaded logs shows which threads kept it running."
+        )
+    print("Client loaded into a world", flush=True)
+
+
 def cmd_server(args) -> None:
     versions = read_pack(args.pack)["versions"]
     mc = versions["minecraft"]
@@ -455,6 +530,15 @@ def main() -> None:
     p.add_argument("pack")
     p.add_argument("game_dir")
     p.set_defaults(func=cmd_install_client)
+
+    p = sub.add_parser("client-watchdog", help="kill a client that doesn't exit after passing the test")
+    p.add_argument("game_dir")
+    p.add_argument("--exit-grace", type=int, default=120, help="seconds the game gets to exit after passing")
+    p.set_defaults(func=cmd_client_watchdog)
+
+    p = sub.add_parser("check-client", help="fail unless the client test passed")
+    p.add_argument("game_dir")
+    p.set_defaults(func=cmd_check_client)
 
     p = sub.add_parser("server", help="install the pack on a server and check it loads a world")
     p.add_argument("pack")
