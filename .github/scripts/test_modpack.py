@@ -53,6 +53,14 @@ FORCELOAD_FROM, FORCELOAD_TO = -64, 63  # block coordinates: 8x8 chunks around t
 FORCELOAD_REGIONS = ("r.-1.-1.mca", "r.-1.0.mca", "r.0.-1.mca", "r.0.0.mca")
 SHUTDOWN_TIMEOUT = 120
 
+# options.txt keys that mc-runtime-test appends for the client test.
+CLIENT_TEST_OPTIONS = ("onboardAccessibility", "pauseOnLostFocus")
+
+# Mods (by .pw.toml name) left out of the client test because they can't run on the CI runner.
+# On 26.x, OpenGL fails under Xvfb ("Couldn't find matching GLX visual"), and Voxy stops the game
+# from falling back to Vulkan, so the client hangs with no window. Voxy Server depends on Voxy.
+CLIENT_TEST_SKIPPED_MODS = ("voxy", "voxyserver")
+
 # Changing any of these reruns the test for every pack.
 TEST_FILES = (".github/scripts/test_modpack.py", ".github/workflows/test-modpacks.yml")
 UNSUP_ERROR_PATTERNS = ("Error while updating", "/ERROR]")
@@ -399,6 +407,16 @@ def cmd_install_client(args) -> None:
     game_dir.mkdir(parents=True, exist_ok=True)
     install_pack(game_dir, args.pack, "client")
 
+    for name in CLIENT_TEST_SKIPPED_MODS:
+        metafile = PUBLIC_DIR / "modpacks" / args.pack / "mods" / f"{name}.pw.toml"
+        if not metafile.is_file():
+            continue
+        with open(metafile, "rb") as f:
+            jar = game_dir / "mods" / tomllib.load(f)["filename"]
+        if jar.is_file():
+            jar.unlink()
+            print(f"Left {jar.name} out of the client test", flush=True)
+
     # Shader packs on a software renderer take a very long time to compile, if they work at all.
     iris = game_dir / "config" / "iris.properties"
     if iris.is_file():
@@ -406,11 +424,16 @@ def cmd_install_client(args) -> None:
         iris.write_text(text if "enableShaders=" in text else text.rstrip("\n") + "\nenableShaders=false\n")
         print("Disabled shaders in config/iris.properties", flush=True)
 
-    # The client test appends to options.txt, so it must end with a newline.
+    # mc-runtime-test appends these keys to options.txt. NeoForge's early loading screen fails on
+    # "Duplicate key" if the pack's options.txt already has them, so remove the pack's copies.
+    # The file must also end with a newline so the first appended line isn't joined to the last.
     options = game_dir / "options.txt"
-    if options.is_file() and not options.read_text().endswith("\n"):
-        with open(options, "a") as f:
-            f.write("\n")
+    if options.is_file():
+        lines = [
+            line for line in options.read_text().splitlines()
+            if not line.startswith(tuple(f"{key}:" for key in CLIENT_TEST_OPTIONS))
+        ]
+        options.write_text("\n".join(lines) + "\n")
 
 
 def cmd_server(args) -> None:

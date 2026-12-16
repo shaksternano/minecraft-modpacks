@@ -48,7 +48,7 @@ jobs:
     if: needs.list.outputs.packs != '[]'
     name: Client (${{ matrix.pack }})
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -79,6 +79,9 @@ jobs:
       # action adds after it. `mc` must stay a plain version: the action also uses it to
       # find the test mod release.
       - name: Launch client and load world
+        # The action has no timeout of its own. Stop a hung client early enough for the
+        # logs to be uploaded.
+        timeout-minutes: 15
         uses: headlesshq/mc-runtime-test@5.1.0
         with:
           mc: ${{ matrix.minecraft }}
@@ -105,7 +108,7 @@ jobs:
     if: needs.list.outputs.packs != '[]'
     name: Server (${{ matrix.pack }})
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
