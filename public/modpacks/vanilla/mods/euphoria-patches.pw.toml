@@ -1,13 +1,13 @@
 name = "Euphoria Patches"
-filename = "EuphoriaPatcher-1.10.5-r5.9.3-fabric.jar"
+filename = "EuphoriaPatcher-1.11.8-r5.10.1-fabric.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/4H6sumDB/versions/YYczPGkW/EuphoriaPatcher-1.10.5-r5.9.3-fabric.jar"
+url = "https://cdn.modrinth.com/data/4H6sumDB/versions/EvJ02zHJ/EuphoriaPatcher-1.11.8-r5.10.1-fabric.jar"
 hash-format = "sha512"
-hash = "683d3b1d4c123247b1b0745683c7788ed0b30daeeb30d2e7f8b4d66193c7c7a0d228813fe47d83138af381423e37a9377dd7fd2e0818803b1e380d30ec4ad2e6"
+hash = "8a1d32b6316a19433252bbe28881b66904a12c25fa11663ef44c4136fdfbd06f899de8a06a4931ca1711f43a7c89c1011cd5c5ec2c9a1b640f49e964aa3d7ada"
 
 [update]
 [update.modrinth]
 mod-id = "4H6sumDB"
-version = "YYczPGkW"
+version = "EvJ02zHJ"
