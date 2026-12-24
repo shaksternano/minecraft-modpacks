@@ -18,6 +18,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Mods to leave out of the client and server tests: packwiz names (mods/<name>.pw.toml),
+  # separated by commas or whitespace. Set this as a repository variable on GitHub, under
+  # Settings > Secrets and variables > Actions > Variables.
+  TEST_EXCLUDED_MODS: ${{ vars.TEST_EXCLUDED_MODS }}
+
 jobs:
   list:
     name: List changed modpacks

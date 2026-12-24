@@ -23,6 +23,10 @@ log whether the client test passed. Both only work on Linux.
 
 The pack is served from the local checkout of public/, so the files under test are the ones in
 the working tree, not the ones deployed to modpacks.shakster.com.
+
+Set the TEST_EXCLUDED_MODS environment variable to leave mods out of the server and client tests,
+for example mods that need credentials to start. It takes packwiz names (mods/<name>.pw.toml),
+separated by commas or whitespace, and applies to every pack that has them.
 """
 
 import argparse
@@ -71,6 +75,7 @@ CLIENT_TEST_OPTIONS = ("onboardAccessibility", "pauseOnLostFocus")
 
 # Changing any of these reruns the test for every pack.
 TEST_FILES = (".github/scripts/test_modpack.py", ".github/workflows/test-modpacks.yml")
+EXCLUDED_MODS_ENV = "TEST_EXCLUDED_MODS"
 UNSUP_ERROR_PATTERNS = ("Error while updating", "/ERROR]")
 
 
@@ -153,6 +158,24 @@ def download_unsup() -> Path:
     return unsup_jar
 
 
+def remove_excluded_mods(game_dir: Path, pack: str) -> None:
+    """Delete the installed jars of the mods named in TEST_EXCLUDED_MODS."""
+    for name in re.split(r"[,\s]+", os.environ.get(EXCLUDED_MODS_ENV, "")):
+        if not name:
+            continue
+        metafile = PUBLIC_DIR / "modpacks" / pack / "mods" / f"{name}.pw.toml"
+        if not metafile.is_file():
+            print(f"Excluded mod {name} is not in {pack}", flush=True)
+            continue
+        with open(metafile, "rb") as f:
+            jar = game_dir / "mods" / tomllib.load(f)["filename"]
+        if jar.is_file():
+            jar.unlink()
+            print(f"Removed excluded mod {name} ({jar.name})", flush=True)
+        else:
+            print(f"Excluded mod {name} was not installed on this side", flush=True)
+
+
 def install_pack(game_dir: Path, pack: str, env: str) -> None:
     """Install the pack's files for env ("server" or "client") into game_dir with unsup."""
     unsup_jar = download_unsup()
@@ -174,6 +197,7 @@ def install_pack(game_dir: Path, pack: str, env: str) -> None:
         sys.exit("unsup reported errors while installing the pack")
     if not (game_dir / "mods").is_dir():
         sys.exit("unsup finished but no mods/ directory was created")
+    remove_excluded_mods(game_dir, pack)
 
 
 def install_fabric(server_dir: Path, mc: str, loader: str) -> list[str]:
