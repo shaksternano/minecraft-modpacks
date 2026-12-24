@@ -79,7 +79,7 @@ metafile = true
 
 [[files]]
 file = "mods/chunks-fade-in.pw.toml"
-hash = "1eaa63657e59125983df367e39219385f13e1a255db0a6a74f8897465f5e8319"
+hash = "bf194bcf913ee216e63c8afe5c74d6f5aa5cd865198668744b8b2fe3dfaef43f"
 metafile = true
 
 [[files]]
