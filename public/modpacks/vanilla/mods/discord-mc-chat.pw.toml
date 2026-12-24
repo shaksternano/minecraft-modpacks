@@ -1,13 +1,13 @@
 name = "Discord MC Chat"
-filename = "Discord-MC-Chat-3.0.0-beta.3.jar"
+filename = "Discord-MC-Chat-2.7.1.jar"
 side = "server"
 
 [download]
-url = "https://cdn.modrinth.com/data/D0sHdnXY/versions/JQiiOSl4/Discord-MC-Chat-3.0.0-beta.3.jar"
+url = "https://cdn.modrinth.com/data/D0sHdnXY/versions/49RyYYsL/Discord-MC-Chat-2.7.1.jar"
 hash-format = "sha512"
-hash = "dc4b9897ebe5a99e2eeb4e6a2aa74a1055184a4b07d2ae1d073a3ffe202c0c6253ddefbfbe2b0bbbeffefee6ce17ec78ccbc1c02c68819369a870d5535732428"
+hash = "2fb0acbc1a17e5444233d84a0d72c229ae88b17a2cf1702b51f016f18f8d31e09b2ceb762924016c647e7844e5e689c95d5d9d8b69df62b5a72e9e37f7afe06e"
 
 [update]
 [update.modrinth]
 mod-id = "D0sHdnXY"
-version = "JQiiOSl4"
+version = "49RyYYsL"
