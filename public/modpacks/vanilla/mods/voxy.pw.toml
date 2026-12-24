@@ -1,6 +1,6 @@
 name = "voxy"
 filename = "voxy-0.2.20-beta.jar"
-side = "client"
+side = "both"
 
 [download]
 url = "https://cdn.modrinth.com/data/fxxUqruK/versions/iIrM8ZKQ/voxy-0.2.20-beta.jar"
