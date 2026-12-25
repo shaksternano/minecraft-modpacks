@@ -173,11 +173,6 @@ hash = "12efe9ec8ecd0601fa9cf75c05a990e66f670018f4bb01c13d85495ade2d179e"
 metafile = true
 
 [[files]]
-file = "mods/language-reload.pw.toml"
-hash = "4cedced44c8763e3bfa60458f895d623da405e61d17cb22f9e6adc559cffcfc3"
-metafile = true
-
-[[files]]
 file = "mods/ledger.pw.toml"
 hash = "fef28a1a6a0de49b56ced358ec1829ac51c8cc260adf40b539c76bfae9dbe6fd"
 metafile = true
