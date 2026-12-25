@@ -1,6 +1,6 @@
 name = "Controlify (Controller support)"
 filename = "controlify-4.1.0+mc26.4-universal.jar"
-side = "client"
+side = "both"
 
 [download]
 url = "https://cdn.modrinth.com/data/DOUdJVEm/versions/1u3hz6Zk/controlify-4.1.0%2Bmc26.4-universal.jar"
