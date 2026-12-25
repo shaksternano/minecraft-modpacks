@@ -49,6 +49,19 @@ jobs:
           echo "packs=$packs" >> "$GITHUB_OUTPUT"
           echo "$packs" | jq .
 
+  shaders:
+    name: Shader pack versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check shader settings match the installed shader packs
+        run: python .github/scripts/test_modpack.py check-shaders
+
   client:
     needs: list
     if: needs.list.outputs.packs != '[]'

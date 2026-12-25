@@ -4,6 +4,7 @@
 
 Usage:
     python test_modpack.py matrix [--changed-since COMMIT]
+    python test_modpack.py check-shaders
     python test_modpack.py server <pack> [--timeout SECONDS] [--soak SECONDS] [--max-lag-warnings N]
     python test_modpack.py install-client <pack> <game-dir>
     python test_modpack.py client-watchdog <game-dir> [--exit-grace SECONDS]
@@ -12,6 +13,9 @@ Usage:
 `matrix` prints a JSON list of packs with their Minecraft version, loader and Java version, for a
 GitHub Actions matrix. With --changed-since, it lists only the packs whose files changed since that
 commit, or every pack if the test itself changed or the changes can't be worked out.
+
+`check-shaders` checks that the shader pack selected in every pack's config/iris.properties, and the
+shader packs that shaderpacks/*.txt hold settings for, are versions the pack installs.
 
 `server` installs a pack onto a dedicated server and checks that it loads a world, generates
 terrain, runs and shuts down cleanly.
@@ -76,6 +80,8 @@ CLIENT_TEST_OPTIONS = ("onboardAccessibility", "pauseOnLostFocus")
 # Changing any of these reruns the test for every pack.
 TEST_FILES = (".github/scripts/test_modpack.py", ".github/workflows/test-modpacks.yml")
 EXCLUDED_MODS_ENV = "TEST_EXCLUDED_MODS"
+# EuphoriaPatcher-<version>-<Complementary version>-<loader>.jar
+EUPHORIA_JAR_RE = re.compile(r"EuphoriaPatcher-(?P<version>.+)-(?P<complementary>r[\d.]+)-\w+\.jar")
 UNSUP_ERROR_PATTERNS = ("Error while updating", "/ERROR]")
 
 
@@ -434,6 +440,56 @@ def cmd_matrix(args) -> None:
     print(json.dumps(matrix))
 
 
+def metafile_filenames(directory: Path) -> list[str]:
+    """The names of the files that a directory's packwiz metafiles install."""
+    return [tomllib.loads(p.read_text(encoding="utf-8"))["filename"] for p in sorted(directory.glob("*.pw.toml"))]
+
+
+def available_shader_packs(pack_dir: Path) -> set[str]:
+    """The shader packs in the game's shaderpacks folder once the pack is installed and launched."""
+    shader_dir = pack_dir / "shaderpacks"
+    available = set(metafile_filenames(shader_dir))
+    available.update(p.name for p in shader_dir.glob("*") if p.is_dir() or p.suffix == ".zip")
+    # The Euphoria Patches mod writes a patched copy of the one Complementary version it supports.
+    for jar in metafile_filenames(pack_dir / "mods"):
+        if match := EUPHORIA_JAR_RE.fullmatch(jar):
+            for style in ("Reimagined", "Unbound"):
+                base = f"Complementary{style}_{match['complementary']}"
+                if f"{base}.zip" in available:
+                    available.add(f"{base} + EuphoriaPatches_{match['version']}")
+    return available
+
+
+def shader_errors(pack_dir: Path) -> list[str]:
+    available = available_shader_packs(pack_dir)
+    errors = []
+    iris = pack_dir / "config" / "iris.properties"
+    if iris.is_file():
+        match = re.search(r"(?m)^shaderPack=(.*)$", iris.read_text(encoding="utf-8"))
+        selected = match[1].strip() if match else ""
+        if selected and selected not in available:
+            errors.append(f'config/iris.properties selects "{selected}", which the pack doesn\'t install')
+    # Iris keeps a shader pack's settings in "<shader pack name>.txt".
+    for settings in sorted((pack_dir / "shaderpacks").glob("*.txt")):
+        if settings.stem not in available:
+            errors.append(f'shaderpacks/{settings.name} is for "{settings.stem}", which the pack doesn\'t install')
+    if errors:
+        errors.append(f"Available shader packs: {', '.join(sorted(available)) or 'none'}")
+    return errors
+
+
+def cmd_check_shaders(args) -> None:
+    failed = False
+    for pack_toml in sorted((PUBLIC_DIR / "modpacks").glob("*/pack.toml")):
+        errors = shader_errors(pack_toml.parent)
+        failed = failed or bool(errors)
+        print(f"{pack_toml.parent.name}: {'FAILED' if errors else 'OK'}")
+        for error in errors:
+            print(f"  {error}")
+    if failed:
+        sys.exit("Some shader pack settings don't match the installed shader pack versions")
+
+
 def cmd_install_client(args) -> None:
     game_dir = Path(args.game_dir).resolve()
     game_dir.mkdir(parents=True, exist_ok=True)
@@ -549,6 +605,9 @@ def main() -> None:
     p = sub.add_parser("matrix", help="print the packs as a JSON list for a GitHub Actions matrix")
     p.add_argument("--changed-since", metavar="COMMIT", help="only list packs with files changed since COMMIT")
     p.set_defaults(func=cmd_matrix)
+
+    p = sub.add_parser("check-shaders", help="check that shader settings match the installed shader packs")
+    p.set_defaults(func=cmd_check_shaders)
 
     p = sub.add_parser("install-client", help="install the pack's client files into a game directory")
     p.add_argument("pack")
