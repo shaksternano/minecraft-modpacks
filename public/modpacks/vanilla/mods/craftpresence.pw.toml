@@ -1,13 +1,13 @@
 name = "CraftPresence"
-filename = "CraftPresence-2.7.1+26.3-fabric.jar"
+filename = "CraftPresence-2.7.1+26.4-fabric.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/DFqQfIBR/versions/uW26UNbN/CraftPresence-2.7.1%2B26.3-fabric.jar"
+url = "https://cdn.modrinth.com/data/DFqQfIBR/versions/Ph4mzDqM/CraftPresence-2.7.1%2B26.4-fabric.jar"
 hash-format = "sha512"
-hash = "2c68ee2a0c1c601fc1a394b8a16324bd22fca27150badb5b4555044ed923d437805a5ba7b831e49f884375d95e199a3ad82f81c3ef0bdf9d0e753e8ae5e7dd4d"
+hash = "c73abc002d37d1cd6d5514c63bf191d1f978dddff140efe05118aa83138a9c1e78a70f13cf399602984bbd9af6d158a6888eb180173f850b7b1bf85c779fc4e1"
 
 [update]
 [update.modrinth]
 mod-id = "DFqQfIBR"
-version = "uW26UNbN"
+version = "Ph4mzDqM"

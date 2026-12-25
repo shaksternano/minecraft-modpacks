@@ -1,13 +1,13 @@
 name = "Geyser"
-filename = "Geyser-Fabric-2.12.2-b1352.jar"
+filename = "Geyser-Fabric-2.13.0-b1354.jar"
 side = "server"
 
 [download]
-url = "https://cdn.modrinth.com/data/wKkoqHrH/versions/IxhxsJW9/Geyser-Fabric-2.12.2-b1352.jar"
+url = "https://cdn.modrinth.com/data/wKkoqHrH/versions/4g2GAPIu/Geyser-Fabric-2.13.0-b1354.jar"
 hash-format = "sha512"
-hash = "af93af473a6b3aeae0eeb8d1bf508868461b5fd9df72de6a2875c80ddc977b51dd22a906ee6cb60dab67c471182048dd559cc65dc14a7aaef3c0249d247d68bb"
+hash = "e9315276f7b21942498f8d57b76abed73f2fec491ae5e09c2f49e1ed200ac6b431c0a579aa823c1db5cef9857f24f2b04c6bf8f9c2c3dc6dc7fe381eb898a2d1"
 
 [update]
 [update.modrinth]
 mod-id = "wKkoqHrH"
-version = "IxhxsJW9"
+version = "4g2GAPIu"

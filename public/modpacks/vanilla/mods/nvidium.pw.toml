@@ -1,13 +1,13 @@
 name = "Nvidium"
-filename = "nvidium-0.4.4-beta9-26.3.jar"
+filename = "nvidium-0.4.5-beta1-26.4.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/SfMw2IZN/versions/qDDFeBv2/nvidium-0.4.4-beta9-26.3.jar"
+url = "https://cdn.modrinth.com/data/SfMw2IZN/versions/76ySPRdF/nvidium-0.4.5-beta1-26.4.jar"
 hash-format = "sha512"
-hash = "9c6f050c729b34fdcb74648371bdf60977701ef5440bc63334332ef9bc0ce997442d8f4e1da459953d7301ae8178ac537508878577c52af74529abf6ccc9ffa3"
+hash = "1929caf7a2e27a9f6f21f9ec7825827f9dfcab4cf21885a94fd5e76015d994d3b9d72406a868dea761b09515d869850b8f286bba385304a264d18960a523829b"
 
 [update]
 [update.modrinth]
 mod-id = "SfMw2IZN"
-version = "qDDFeBv2"
+version = "76ySPRdF"

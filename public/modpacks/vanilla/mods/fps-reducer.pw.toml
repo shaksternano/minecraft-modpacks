@@ -1,13 +1,13 @@
 name = "FPS Reducer"
-filename = "FpsReducer2-fabric-26.3-2.18.jar"
+filename = "FpsReducer2-fabric-26.4.1-2.19.3.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/iZ10HXDj/versions/fY8E5FjE/FpsReducer2-fabric-26.3-2.18.jar"
+url = "https://cdn.modrinth.com/data/iZ10HXDj/versions/2VIRAPKx/FpsReducer2-fabric-26.4.1-2.19.3.jar"
 hash-format = "sha512"
-hash = "048396a4cd2802271cf9e6cb445dfafa2ab9a68b059967c674ea845ae2735636594e247a16a813c69f7b70b02e3fdf1c299faf770f10425164439f768b0a942a"
+hash = "d7ab041995dc4e3ab32aa6d909141b9b62979b32ed713aae9d420bd1831da13117169de1f1fabe840ea6bbec23b64280bf878a496dcb625e8baa7acb6c278a6f"
 
 [update]
 [update.modrinth]
 mod-id = "iZ10HXDj"
-version = "fY8E5FjE"
+version = "2VIRAPKx"
