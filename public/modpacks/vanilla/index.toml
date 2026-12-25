@@ -6,7 +6,7 @@ hash = "91f3ea65b8411e4413423ef44727c3332e14b0c32d6b0f4fc8a6f31c5e301350"
 
 [[files]]
 file = "config/iris.properties"
-hash = "d08990a43076e24ad694156f0802510e2f53cb6b2a094fae21b40f0377553c14"
+hash = "d2e220a8fec51d312de1b6686266a6c5f16adcf6f714fc2fff9202b2a11206a6"
 
 [[files]]
 file = "config/lambdabettergrass.toml"
@@ -374,11 +374,11 @@ file = "resourcepacks/vanilla_tweaks_resource_pack_26.3.zip"
 hash = "ff3670cfe6cf3fa71352ffbfab4f9e63162d69e04923963c55b70da329ea50db"
 
 [[files]]
-file = "shaderpacks/ComplementaryReimagined_r5.9.3.zip.txt"
+file = "shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt"
 hash = "6fb0038df776dbe5fe53705d9fd433f1bcfdd8da1ed7a90c080ab7022bff6488"
 
 [[files]]
-file = "shaderpacks/Sildur's Vibrant Shaders v2.02 Extreme.zip.txt"
+file = "shaderpacks/Sildur's Vibrant Shaders v2.03 Extreme.zip.txt"
 hash = "060fb01b3cdfcf2f04ec30fe5f38f19ce55b6849c7d45571f3253dd4cc3e318b"
 
 [[files]]
