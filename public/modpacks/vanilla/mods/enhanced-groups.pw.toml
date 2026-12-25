@@ -1,13 +1,13 @@
 name = "Simple Voice Chat Enhanced Groups"
-filename = "enhancedgroups-fabric-1.8.0+26.3.jar"
+filename = "enhancedgroups-fabric-1.9.0+26.4.jar"
 side = "server"
 
 [download]
-url = "https://cdn.modrinth.com/data/1LE7mid6/versions/bxfWYs0a/enhancedgroups-fabric-1.8.0%2B26.3.jar"
+url = "https://cdn.modrinth.com/data/1LE7mid6/versions/1h2eSxAy/enhancedgroups-fabric-1.9.0%2B26.4.jar"
 hash-format = "sha512"
-hash = "6080026eff97ff6c0f49f0a57b69817d3100e7ea9b1ef67f41d5881eaa06aca42ef06a4e7531a566f5c579e07c382fd42642beb33fe04270e9303d8b33720ea5"
+hash = "5ff728509fa9fb90006a80bb201784ac13cb3d91795f670927b07cca268b669ddb4274487f0479ce357b00c6794e81219aecfeb9bd780088b24e9d3ab58812e8"
 
 [update]
 [update.modrinth]
 mod-id = "1LE7mid6"
-version = "bxfWYs0a"
+version = "1h2eSxAy"

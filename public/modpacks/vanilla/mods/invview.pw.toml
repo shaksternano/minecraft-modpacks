@@ -1,13 +1,13 @@
 name = "Inv View"
-filename = "InvView-1.4.22-26.3+.jar"
+filename = "InvView-1.4.23-26.4+.jar"
 side = "server"
 
 [download]
-url = "https://cdn.modrinth.com/data/jrDKjZP7/versions/uySsk7v8/InvView-1.4.22-26.3%2B.jar"
+url = "https://cdn.modrinth.com/data/jrDKjZP7/versions/QbVdAhjA/InvView-1.4.23-26.4%2B.jar"
 hash-format = "sha512"
-hash = "a7e21e1833b581cfdcd7b5096c3654ab5a3f7acb8e62dcaa91b0930009063abe407fb0de6031345c0f839e958f3a1f11f9984d8c3ed43aa2bf2542000429a09f"
+hash = "eaf8f09cb0453e3848b09655e96b27a78d1b29ee8f7d9fd77061af51b3831b2eeb0a735808c1d4a2495a22bf27f25c50418c97f90d946e25f28a973e68c071c3"
 
 [update]
 [update.modrinth]
 mod-id = "jrDKjZP7"
-version = "uySsk7v8"
+version = "QbVdAhjA"

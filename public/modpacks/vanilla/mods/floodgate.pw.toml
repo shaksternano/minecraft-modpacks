@@ -1,13 +1,13 @@
 name = "Floodgate"
-filename = "Floodgate-Fabric-2.2.7-b69.jar"
+filename = "Floodgate-Fabric-2.2.8-b72.jar"
 side = "server"
 
 [download]
-url = "https://cdn.modrinth.com/data/bWrNNfkb/versions/m9eO07Zi/Floodgate-Fabric-2.2.7-b69.jar"
+url = "https://cdn.modrinth.com/data/bWrNNfkb/versions/B2A3nP6t/Floodgate-Fabric-2.2.8-b72.jar"
 hash-format = "sha512"
-hash = "9185fc96c0f301ee0867d83065c210277062ad3d1536e9d4231263fa32ed3223d008268c48de9e00f0e9a2240a2c45c438934d01efa40b1b523b0d072eb322d5"
+hash = "3e463c8dc49a75bdeedd7dbc11127db9328b0e6a11cec0cc27a3a9fb2af9835383ca24cbb72b4fe7b483bd884e9654eaba4122e0a7e41e93ca6797e73e6f21d8"
 
 [update]
 [update.modrinth]
 mod-id = "bWrNNfkb"
-version = "m9eO07Zi"
+version = "B2A3nP6t"

@@ -1,13 +1,13 @@
 name = "LambdaBetterGrass"
-filename = "lambdabettergrass-2.9.1+26.3.jar"
+filename = "lambdabettergrass-2.10.0+26.4.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/2Uev7LdA/versions/mPuFFZGd/lambdabettergrass-2.9.1%2B26.3.jar"
+url = "https://cdn.modrinth.com/data/2Uev7LdA/versions/Tdd4DDmq/lambdabettergrass-2.10.0%2B26.4.jar"
 hash-format = "sha512"
-hash = "d6bc66589e00afa2a9952a97e208b5916a2fd22c488493776780cafe9e3d3dfffd0abbd7138778a92f39c73d6979c9091e600aa2ff6099ece97a11e389f8f9af"
+hash = "0d72e059dcda1081ac37f54893ec61343d17a3acca59403347a466270ab0f912121b9ee00400d8475573d7eb518de5c582c309fe078ca2f4039b34d9202271ad"
 
 [update]
 [update.modrinth]
 mod-id = "2Uev7LdA"
-version = "mPuFFZGd"
+version = "Tdd4DDmq"
