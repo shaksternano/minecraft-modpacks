@@ -62,6 +62,33 @@ jobs:
       - name: Check shader settings match the installed shader packs
         run: python .github/scripts/test_modpack.py check-shaders
 
+  refresh:
+    name: Packwiz index
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false  # there is no go.sum to key the cache on
+
+      # packwiz has no releases, so this is pinned to a commit.
+      - name: Install packwiz
+        run: go install github.com/packwiz/packwiz@170b22d785959dda5876b54b7f16e1b807a57fb6
+
+      # packwiz refresh rewrites index.toml and the index hash in pack.toml. If that changes
+      # anything, the committed files are out of date.
+      - name: Check packwiz refresh was run
+        run: |
+          for pack in public/modpacks/*/pack.toml; do
+            (cd "$(dirname "$pack")" && "$(go env GOPATH)/bin/packwiz" refresh)
+          done
+          if ! git diff --exit-code; then
+            echo "::error::Modpack index is out of date. Run 'packwiz refresh' in each modpack listed in the diff and commit the result."
+            exit 1
+          fi
+
   client:
     needs: list
     if: needs.list.outputs.packs != '[]'
