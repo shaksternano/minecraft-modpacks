@@ -91,7 +91,8 @@ jobs:
 
   client:
     needs: list
-    if: needs.list.outputs.packs != '[]'
+    # Set the repository variable TEST_SKIP_CLIENT to true on GitHub to skip this job.
+    if: needs.list.outputs.packs != '[]' && vars.TEST_SKIP_CLIENT != 'true'
     name: Client (${{ matrix.pack }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -181,7 +182,8 @@ jobs:
 
   server:
     needs: list
-    if: needs.list.outputs.packs != '[]'
+    # Set the repository variable TEST_SKIP_SERVER to true on GitHub to skip this job.
+    if: needs.list.outputs.packs != '[]' && vars.TEST_SKIP_SERVER != 'true'
     name: Server (${{ matrix.pack }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
