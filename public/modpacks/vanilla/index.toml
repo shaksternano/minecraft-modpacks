@@ -333,23 +333,8 @@ hash = "f8a9c6678cc0d6d28686d2c20bbd9c4290d3d9287d35d8f56308663201ac003a"
 metafile = true
 
 [[files]]
-file = "mods/vivecraft.pw.toml"
-hash = "778f9623f8f1d71a915feb49aa3557aa54fb08a3c9ff939093d89d1aabcdfa66"
-metafile = true
-
-[[files]]
 file = "mods/voice-chat-interaction.pw.toml"
 hash = "5715a39a7829dd3dd98847a1776b96698aa0a92bb55269f80f0a0966ef45f8c4"
-metafile = true
-
-[[files]]
-file = "mods/voxy.pw.toml"
-hash = "0e849bdb796a1418d139e840d5a99cf5fa5014d53dcf700f9d0e6c598846a8dc"
-metafile = true
-
-[[files]]
-file = "mods/voxyserver.pw.toml"
-hash = "a0611008e0f0fff19d2982c553843f656e2b99de686e75d71a190c70a9e16988"
 metafile = true
 
 [[files]]
