@@ -48,33 +48,13 @@ hash = "f383030825b960ca3c623329388b09a028a9a83d921ddf52e726059a3282dad6"
 metafile = true
 
 [[files]]
-file = "mods/auth-me.pw.toml"
-hash = "92fa9c5877187ad9d6ec3a5e051d3c2f3e2fd309893dc2257fa0a86028dbf5c1"
-metafile = true
-
-[[files]]
 file = "mods/bluemap.pw.toml"
 hash = "fe51c36c462bf78532547002490c4f8a8b71d72b3bb5f2395ae8283f08aa0f4f"
 metafile = true
 
 [[files]]
-file = "mods/bobby.pw.toml"
-hash = "ba23f8223598bec7c6b6130c2de6051123d79463fba26aa39e8973d24b843eae"
-metafile = true
-
-[[files]]
 file = "mods/c2me-fabric.pw.toml"
 hash = "48f3e8891f2e4144ae1e3f14b663100f76fde9c0570f77f352d1974bc2aa59be"
-metafile = true
-
-[[files]]
-file = "mods/capes.pw.toml"
-hash = "8462f48f7578d8c8828d56cb92149051757aab03fd7621e6590bf6877bc53024"
-metafile = true
-
-[[files]]
-file = "mods/cherished-worlds.pw.toml"
-hash = "3cf97923e480f2d8eb86b3f850f68d549ba6b25f8e60734cb9c74ab120ef5741"
 metafile = true
 
 [[files]]
