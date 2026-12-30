@@ -106,7 +106,7 @@ preserve = true
 
 [[files]]
 file = "config/supplementaries-client.toml"
-hash = "1b9e5bcd1d45cccf02a5878ce8833a977d3b938c45138f5ffdc435e848fc64a3"
+hash = "f1a54fdfe264620abed91d97f0806895af8b2b3d734d88315f8613b408b1f45f"
 preserve = true
 
 [[files]]
