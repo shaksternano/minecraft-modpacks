@@ -49,6 +49,10 @@ file = "config/createharmonics-client.toml"
 hash = "dca4a13a6d906d9e422df58ec8a4d3cf2822accdb4be56bb1f3d2d277aa06cec"
 
 [[files]]
+file = "config/dungeonconfig/dungeonconfig.json5"
+hash = "bd1680d12d1ac1231cf7db9795ca754fb31c5a8d81c6876ff1b9234f119f79a1"
+
+[[files]]
 file = "config/iris.properties"
 hash = "d2e220a8fec51d312de1b6686266a6c5f16adcf6f714fc2fff9202b2a11206a6"
 preserve = true
