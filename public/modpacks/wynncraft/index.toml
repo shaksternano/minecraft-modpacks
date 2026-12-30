@@ -41,6 +41,10 @@ file = "config/sodium-options.json"
 hash = "5abfdcd93979c010f01c54ee26506d4feb28bafb8ee59bdba6518865bfc79546"
 
 [[files]]
+file = "config/wynniris-beta-notice.txt"
+hash = "33158972a53877b421cfe2598b8d93cab169963a4964b45ee889e85349979018"
+
+[[files]]
 file = "mods/3dskinlayers.pw.toml"
 hash = "655898cff0e2a84d8462c76979978408598a605e8ddfe0fe402eed19f7ad0f43"
 metafile = true
