@@ -1,13 +1,13 @@
 name = "3D Skin Layers"
-filename = "skinlayers3d-neoforge-1.11.2-mc1.21.1.jar"
+filename = "skinlayers3d-neoforge-1.12.0-mc1.21.1.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/zV5r3pPn/versions/xPYbAPfz/skinlayers3d-neoforge-1.11.2-mc1.21.1.jar"
+url = "https://cdn.modrinth.com/data/zV5r3pPn/versions/OoBtZ9io/skinlayers3d-neoforge-1.12.0-mc1.21.1.jar"
 hash-format = "sha512"
-hash = "c017d098874697ba93a03c06cfb4fe8a8bbc619448bff55c3c821089b164677fae2c8c2059e99fc9933af6ff519759c399deae763b1ac9e34593cd6e4f427f3a"
+hash = "b214afd0fefb5253b1324e9f6668793fa296e5b44e35bf52645c1eb6db8f852fecc625e55780cd76e5b6cf998c848bce603b2c8dabb5c455d02a3fab81c2ddd9"
 
 [update]
 [update.modrinth]
 mod-id = "zV5r3pPn"
-version = "xPYbAPfz"
+version = "OoBtZ9io"

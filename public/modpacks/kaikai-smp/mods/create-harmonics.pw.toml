@@ -1,13 +1,13 @@
 name = "Create: Harmonics"
-filename = "createharmonics-neoforge-1.21.1-1.1.7.jar"
+filename = "createharmonics-neoforge-1.21.1-1.1.8.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/uWn64pD9/versions/siTn4nXm/createharmonics-neoforge-1.21.1-1.1.7.jar"
+url = "https://cdn.modrinth.com/data/uWn64pD9/versions/ISb0zGBu/createharmonics-neoforge-1.21.1-1.1.8.jar"
 hash-format = "sha512"
-hash = "f3a2310d1d9c8b628d50fa41e3fd27e2de1f78b7489d05001db8eb14e2a4e0c6386870c9813435f710a543b6fb5ad87646e0fa974d1a8f221144de225e78c4c0"
+hash = "86c133fb56f53efbf8399256ad1b8114bd4b7dfb44653a96ee98ce1dce04da765bbb627c932a7328b2063a21f489bf70d646872359bd89ac89e099cbadce6062"
 
 [update]
 [update.modrinth]
 mod-id = "uWn64pD9"
-version = "siTn4nXm"
+version = "ISb0zGBu"

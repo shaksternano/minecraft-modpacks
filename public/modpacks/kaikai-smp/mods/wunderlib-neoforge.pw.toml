@@ -1,13 +1,13 @@
 name = "WunderLib Neoforge"
-filename = "wunderlib-21.0.10.jar"
+filename = "wunderlib-21.0.12.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/HZmhgdJk/versions/5db3GZzg/wunderlib-21.0.10.jar"
+url = "https://cdn.modrinth.com/data/HZmhgdJk/versions/irPnAejT/wunderlib-21.0.12.jar"
 hash-format = "sha512"
-hash = "8785b16968ed82ead0fc3f6f42ca3dd7fa94b94a79eeb97a61e57b258bf8c0e6775002a561cf28a1840216bd06f3b86a31da420d4ccc2d37c14abe22058bdf96"
+hash = "500bc4936cd339ebfebbe859cb5fdc9275184e9d6d364c86ad7e1f5a2ec9fb42c01beb9d093fbce2d6a29a67d33c5b95a6339dcea0ac7eeae2ffffeefb988bb9"
 
 [update]
 [update.modrinth]
 mod-id = "HZmhgdJk"
-version = "5db3GZzg"
+version = "irPnAejT"

@@ -1,13 +1,13 @@
 name = "Refined Storage"
-filename = "refinedstorage-neoforge-2.0.9.jar"
+filename = "refinedstorage-neoforge-2.0.15.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/KDvYkUg3/versions/lHHiI26k/refinedstorage-neoforge-2.0.9.jar"
+url = "https://cdn.modrinth.com/data/KDvYkUg3/versions/Mb7l1FFM/refinedstorage-neoforge-2.0.15.jar"
 hash-format = "sha512"
-hash = "b98a938b8af859f1952bfb35fb6db712835a7dead88fa15258ac0f4f06b26b08ebfa49fd9a35b2c81f7a745b3cd4370ced98c242d0fe7473ba019d92da8f6c57"
+hash = "f7fb4871935d62d5b61bda85f5d8465658656786fd6699679f6747193aba8797e71f4d8b3e34b11dd955668b4d360d5ced70be6f895ad9ee744845496b2ea54d"
 
 [update]
 [update.modrinth]
 mod-id = "KDvYkUg3"
-version = "lHHiI26k"
+version = "Mb7l1FFM"

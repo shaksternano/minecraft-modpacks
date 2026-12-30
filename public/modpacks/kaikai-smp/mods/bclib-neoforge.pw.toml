@@ -1,13 +1,13 @@
 name = "BCLib Neoforge"
-filename = "bclib-21.0.22.jar"
+filename = "bclib-21.0.37.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/7bdKEtKC/versions/GnVU7psx/bclib-21.0.22.jar"
+url = "https://cdn.modrinth.com/data/7bdKEtKC/versions/6oEVJq7u/bclib-21.0.37.jar"
 hash-format = "sha512"
-hash = "fe0e8f21b341b34a6f281529ef93c8c3d4796fbc51401fcb9001defc8a9df7edcd7095aae6f602e8086290be662dd48c52b632bf0da49a78ecd22e463bd451ae"
+hash = "36ace97bfb44c304bbbfb4c59508ed434bb129dc2d4ca642cef29bac0a4222f630ac5d1fb0d073a37f4c317fc690b6d80046ddaf21c28be25ee080435f910895"
 
 [update]
 [update.modrinth]
 mod-id = "7bdKEtKC"
-version = "GnVU7psx"
+version = "6oEVJq7u"

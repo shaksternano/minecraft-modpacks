@@ -1,13 +1,13 @@
 name = "Underground Beacons"
-filename = "undergroundbeacons-1.21.1-1.0.jar"
+filename = "undergroundbeacons-1.21.1-1.3.jar"
 side = "server"
 
 [download]
-url = "https://cdn.modrinth.com/data/SMC0xf5E/versions/LHTttXOg/undergroundbeacons-1.21.1-1.0.jar"
+url = "https://cdn.modrinth.com/data/SMC0xf5E/versions/Cm6SE52J/undergroundbeacons-1.21.1-1.3.jar"
 hash-format = "sha512"
-hash = "89741776b22f597422bc5a2a0900dba3f1047a13e82ac667cbd41a683c5f4f86c8fda8c84b5ce0285f55a3300adddecffce2fd52470dc9c52926ddc01889a704"
+hash = "0926c6fe93c85fac4d962676a39a68cff612cce940c1cb945441b4e17fd1d77dc401bcaffbd1e118573439dbeea389c1b6d0acc1cc9eb8e53f95e0ea0d206c02"
 
 [update]
 [update.modrinth]
 mod-id = "SMC0xf5E"
-version = "LHTttXOg"
+version = "Cm6SE52J"

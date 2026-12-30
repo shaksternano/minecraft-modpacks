@@ -1,13 +1,13 @@
 name = "Refined Storage - JEI Integration"
-filename = "refinedstorage-jei-integration-neoforge-1.0.0.jar"
+filename = "refinedstorage-jei-integration-neoforge-1.1.0.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/VzR5wiLo/versions/BYZmHubv/refinedstorage-jei-integration-neoforge-1.0.0.jar"
+url = "https://cdn.modrinth.com/data/VzR5wiLo/versions/XFCWSwEt/refinedstorage-jei-integration-neoforge-1.1.0.jar"
 hash-format = "sha512"
-hash = "95f91c5d634dd144c6acb8dcf946df47a1c09d348e987b00469acc8b5977c09a02f9810cc2d0636d07053c46f029cc3403c52c0759968a6a4673d643fd1543c2"
+hash = "0b08d6b729802920b1f63f838c14be6f5acabe075765fcf4291842e3294d192ca4c8dbdd462b6c2bc73319fb90e4781dd58b91a9ee53b9fc052bfa7516c4809e"
 
 [update]
 [update.modrinth]
 mod-id = "VzR5wiLo"
-version = "BYZmHubv"
+version = "XFCWSwEt"

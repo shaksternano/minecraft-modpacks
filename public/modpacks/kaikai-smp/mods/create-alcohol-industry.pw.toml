@@ -1,13 +1,13 @@
 name = "Create: Alcohol Industry"
-filename = "alcohol_industry-2.2.2.jar"
+filename = "alcohol_industry-3.0.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/DK0udKSN/versions/2YwopjIZ/alcohol_industry-2.2.2.jar"
+url = "https://cdn.modrinth.com/data/DK0udKSN/versions/QpbGeMoQ/alcohol_industry-3.0.jar"
 hash-format = "sha512"
-hash = "739c7347914ca6e8fe141f1faea825c2e645bde07534efdbdbd6dd5c445a65d0a6977ced948307fb33bd7b5ad9dfcc99b5f1ca33190f5e2f6ca42aeb8ebcf1ef"
+hash = "3ef85f8664532a762ab751d1f561aaf37ff06f8c14718ad8db7117a4a94b7315715b9828f444722ab2ed08690e026a2d4698a8afa770dad8b067f328edbd3880"
 
 [update]
 [update.modrinth]
 mod-id = "DK0udKSN"
-version = "2YwopjIZ"
+version = "QpbGeMoQ"

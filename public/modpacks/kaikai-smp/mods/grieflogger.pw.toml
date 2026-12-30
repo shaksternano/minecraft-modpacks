@@ -1,13 +1,13 @@
 name = "GriefLogger"
-filename = "grieflogger-1.2.9-1.21.1-neoforge.jar"
+filename = "grieflogger-neoforge-9.1.1.jar"
 side = "server"
 
 [download]
-url = "https://cdn.modrinth.com/data/8oGVUFuX/versions/Rmp3tvQg/grieflogger-1.2.9-1.21.1-neoforge.jar"
+url = "https://cdn.modrinth.com/data/8oGVUFuX/versions/6oMJVnBf/grieflogger-neoforge-9.1.1.jar"
 hash-format = "sha512"
-hash = "e8d3830fb8fa4e76948999a7344f2a4a7c2a923c912bcff9ef8be1f8bbfd82d3b2dd79537ddfdb4adf40ef888619d8d7400872975955306f2d4da334ffc331ad"
+hash = "fe383d4fc6f0803d48e33b63aa0dd9424d167343b957c6363bce409c5c6ca4c5d496e163c030174ec551fe24d6353698a9f9910cd2971b1d909c62d6dd66d61a"
 
 [update]
 [update.modrinth]
 mod-id = "8oGVUFuX"
-version = "Rmp3tvQg"
+version = "6oMJVnBf"

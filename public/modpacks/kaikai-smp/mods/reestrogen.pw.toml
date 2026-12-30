@@ -1,13 +1,13 @@
 name = "ReEstrogen"
-filename = "reestrogen-3.0.4-neoforge-1.21.1.jar"
+filename = "expression_core-3.0.7-neoforge-1.21.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/BGUYUAbf/versions/IWBCOVJW/reestrogen-3.0.4-neoforge-1.21.1.jar"
+url = "https://cdn.modrinth.com/data/BGUYUAbf/versions/k1F7bD6t/expression_core-3.0.7-neoforge-1.21.1.jar"
 hash-format = "sha512"
-hash = "959e5af620c54118f42ab05c01f63f3fa636a772ef15375b88c401b7d08b051d8f65364ad91e5d14ca7cd8fcc6f015ee81e65695494bceff91866349e00734c4"
+hash = "a5dc20a4764d4314014d6d57817899dbf76f6bc505234bf73f26961cd161c27fc52c67151a4f6b3024f05c27c068d10222e87739030762ec3e55ac2184842bdd"
 
 [update]
 [update.modrinth]
 mod-id = "BGUYUAbf"
-version = "IWBCOVJW"
+version = "k1F7bD6t"

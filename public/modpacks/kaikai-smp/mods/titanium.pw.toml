@@ -1,13 +1,13 @@
 name = "Titanium"
-filename = "titanium-1.21-4.0.43.jar"
+filename = "titanium-1.21-4.0.58.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/1Ro7m06l/versions/ENONQ5aP/titanium-1.21-4.0.43.jar"
+url = "https://cdn.modrinth.com/data/1Ro7m06l/versions/Sh0oINUB/titanium-1.21-4.0.58.jar"
 hash-format = "sha512"
-hash = "2ea83a004b1037410a40899bb17e22832a5adb129495b68bdf13fbdff75a6d9599860876dc2f8fb00446351de3e6be866c93b962f8e4c23b88e3434b3cefd7da"
+hash = "f217ea0f8a963e8249d2bf0c2425c0e99bded8ffe5169a824bcb9e28f95798165a44381bf5f0adac842c96b52929fddb8ca8aa18da77dd3766a0bafe4c294287"
 
 [update]
 [update.modrinth]
 mod-id = "1Ro7m06l"
-version = "ENONQ5aP"
+version = "Sh0oINUB"
