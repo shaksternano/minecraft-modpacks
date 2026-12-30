@@ -301,7 +301,7 @@ metafile = true
 
 [[files]]
 file = "mods/better-end-cities-better-end.pw.toml"
-hash = "c69e82907697da4787e1fe03fc1ec35f75bdbb451c7453fe0b267da3706a3949"
+hash = "66348e2a8fb39a086e64be85d7d4b01b68d72464ed1d50089dd30078cf92fa8b"
 metafile = true
 
 [[files]]
@@ -331,7 +331,7 @@ metafile = true
 
 [[files]]
 file = "mods/building-gadgets.pw.toml"
-hash = "2ddd7b954c4a91910405e392b07f059c010dd092e9da096f381e925595ce741f"
+hash = "88908286eebea979713b5626891f634317fcc4c5a5bd4ec0c9444a33863a4518"
 metafile = true
 
 [[files]]
@@ -386,7 +386,7 @@ metafile = true
 
 [[files]]
 file = "mods/compact-machines.pw.toml"
-hash = "a1673aee93d354f1e45ff9f0594e24a2440b1daa9a88039707c4a89eca94d420"
+hash = "dc42384932c78a1ee818af8d8535b51ebd836c6d1f13f3171d9bd83985565f04"
 metafile = true
 
 [[files]]
@@ -431,7 +431,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-addictives.pw.toml"
-hash = "a172fb82701a3df6d0b24bc6cadd7073a93f07b2773844c51210e185be04b8c3"
+hash = "747a71359ec7a07246e2f76b3af3169c4f8b9c1fd2c350ba4dceb7b816d1eb3f"
 metafile = true
 
 [[files]]
@@ -516,7 +516,7 @@ metafile = true
 
 [[files]]
 file = "mods/cupboard.pw.toml"
-hash = "b3f22835a88837e84d2a37277a17c4e4078780bd06763947a8efd1b461da7199"
+hash = "0eaf99546b07ea456f4b8f198b646a06f5b9446fb735494f034871f70d36c569"
 metafile = true
 
 [[files]]
