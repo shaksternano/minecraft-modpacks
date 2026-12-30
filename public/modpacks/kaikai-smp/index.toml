@@ -675,6 +675,11 @@ hash = "db1c1e6382878b78e994dba1b9026935f8d1c5ca685c89d2437858e0a0dcab58"
 metafile = true
 
 [[files]]
+file = "mods/irisbonk.pw.toml"
+hash = "7871f24e8175a3ed712e8f5d33a042743771b183313183d5530dc1357c40e7c5"
+metafile = true
+
+[[files]]
 file = "mods/iron-chests.pw.toml"
 hash = "89395dd9fcb8ae67889d991207cb95ed7158571c387dde88012853c5fa9ca3fb"
 metafile = true
@@ -1062,6 +1067,16 @@ metafile = true
 [[files]]
 file = "mods/vanillabackport.pw.toml"
 hash = "0ea8ab3c8eebc336062f5e2da28c50f460fdc555913a9a66e4f27972c3a5e1ef"
+metafile = true
+
+[[files]]
+file = "mods/veil-bonk.pw.toml"
+hash = "1344b46914dea0cb230ff44cf99b3cada2fe1c368c9096ec36272afab1ef84ad"
+metafile = true
+
+[[files]]
+file = "mods/veil.pw.toml"
+hash = "7fb5f8149c7ab85b75ad11ead93b843a47d029d58382598323a29ae0ed29a452"
 metafile = true
 
 [[files]]

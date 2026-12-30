@@ -1,0 +1,13 @@
+name = "Veil"
+filename = "veil-neoforge-1.21.1-4.6.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3KUWeVhG/versions/3ihpPo6I/veil-neoforge-1.21.1-4.6.2.jar"
+hash-format = "sha512"
+hash = "50ce241d61ae9bbd30d4508c1b7b9d5a05eb521b66cce50b00816996deb74f0f074658fd2dc3ba8acb86af43f260f757831ef7db34d65bd87edded576126949a"
+
+[update]
+[update.modrinth]
+mod-id = "3KUWeVhG"
+version = "3ihpPo6I"
