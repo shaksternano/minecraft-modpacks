@@ -1,13 +1,13 @@
 name = "WynnLODGrabber"
-filename = "wynnlodgrabber-1.2.1.jar"
+filename = "wynnlodgrabber-1.3.2.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/Rau5VAYE/versions/OPGW6sV9/wynnlodgrabber-1.2.1.jar"
+url = "https://cdn.modrinth.com/data/Rau5VAYE/versions/9taYM86F/wynnlodgrabber-1.3.2.jar"
 hash-format = "sha512"
-hash = "33069c9fc5764ac7a38602fc1c10c4eeb15fcc2867069a585107cfbc6e6c6b05403183700579cafa0b2c6b1b8639f136e4ec35e6fc04b4428ed63c8947691c77"
+hash = "8f0b265904e4dc85f3f92cb93eacd8999301a50c289bb13e48c4a9417c24ee5b0d78298f57f70630bbf26c4b782194847acb8b2fddc21ab194e2d385f060f81e"
 
 [update]
 [update.modrinth]
 mod-id = "Rau5VAYE"
-version = "OPGW6sV9"
+version = "9taYM86F"

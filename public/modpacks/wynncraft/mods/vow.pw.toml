@@ -1,13 +1,13 @@
 name = "Voices Of Wynn"
-filename = "Voices-of-Wynn-fabric-2.0.3-fabric+MC-1.21.11.jar"
+filename = "Voices-of-Wynn-fabric-3.0.0-fabric+MC-1.21.11.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/Hn8Ot3qH/versions/hIAKbbxt/Voices-of-Wynn-fabric-2.0.3-fabric%2BMC-1.21.11.jar"
+url = "https://cdn.modrinth.com/data/Hn8Ot3qH/versions/3UP2Zs16/Voices-of-Wynn-fabric-3.0.0-fabric%2BMC-1.21.11.jar"
 hash-format = "sha512"
-hash = "2901b3f318f83a63b941cb1012d3c7cd81b4d469987dbcf862e3959961e4667b764e14dde1438a9ad17674c013a33dbed43b69c6071a36b7395e891e17c97ac1"
+hash = "bfc984b658366f558c4b1b2edbc79b953f71b72a252c9f00dd59c99c7452d6a9e8ca6ede6673dce5707b58b14787520ad9348cacde0e1077ef385245e9cfbfef"
 
 [update]
 [update.modrinth]
 mod-id = "Hn8Ot3qH"
-version = "hIAKbbxt"
+version = "3UP2Zs16"

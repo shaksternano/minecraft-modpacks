@@ -1,13 +1,13 @@
 name = "WynnIris"
-filename = "WynnIris-1.1.1+1.21.11-fabric.jar"
+filename = "WynnIris-1.3.2+1.21.11-fabric.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/pa6h8e27/versions/ECtiLNsb/WynnIris-1.1.1%2B1.21.11-fabric.jar"
+url = "https://cdn.modrinth.com/data/pa6h8e27/versions/8mUtDKEx/WynnIris-1.3.2%2B1.21.11-fabric.jar"
 hash-format = "sha512"
-hash = "a07a2caeea43039210d808c6faab42020052b5b3ee475c411ee8accc3794814de66fbfb97da2b752a3876e8a65824157a4417e7078bf1ba76d2c07c33155350c"
+hash = "bd958034fb738644ccd83ed7d28f94e2b69fcd2cf60851b250d1d024229c9592c4d2f5212f7bbe1c5c356ba21801a2ba7e9643bd5fdd60a9d6d3fc7d2ee1f1aa"
 
 [update]
 [update.modrinth]
 mod-id = "pa6h8e27"
-version = "ECtiLNsb"
+version = "8mUtDKEx"
