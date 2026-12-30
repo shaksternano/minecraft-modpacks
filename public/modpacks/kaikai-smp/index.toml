@@ -695,6 +695,11 @@ hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
 metafile = true
 
 [[files]]
+file = "mods/knot.pw.toml"
+hash = "3fcfb2f2c921e09f3e158119b4fe9d31174998dfb7918a87ac0d6c5e5ce42e58"
+metafile = true
+
+[[files]]
 file = "mods/kotlin-for-forge.pw.toml"
 hash = "72e9372cfead0a5d2578da09c2a5d0611a1533251a460545c57bdc89cb5f45bc"
 metafile = true
@@ -1045,6 +1050,11 @@ hash = "bb939afff68892f4f61e290e1fb60d1512832980a371d04d116255b6b9a4021c"
 metafile = true
 
 [[files]]
+file = "mods/ui-lib.pw.toml"
+hash = "9052de413968de11ff9577d996cbe262656577f24163ba2ce41cf18415269dba"
+metafile = true
+
+[[files]]
 file = "mods/underground-beacons.pw.toml"
 hash = "b5f995e052159fc75155d5590e6d553d17bab5fa40dfaa7fc0044c8564f7fb4b"
 metafile = true
@@ -1087,6 +1097,11 @@ metafile = true
 [[files]]
 file = "mods/yacl.pw.toml"
 hash = "539f362e9e192cf3b2813e0dfdfc51a5e6814129c6e82a9733842529beea6242"
+metafile = true
+
+[[files]]
+file = "mods/yaml-config.pw.toml"
+hash = "720eabdb9cf2807a450de3f2ec253ea7d2b2a60bc91847dad45b9bad21d8a532"
 metafile = true
 
 [[files]]

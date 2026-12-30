@@ -1,0 +1,13 @@
+name = "YAML Config"
+filename = "yamlconfig-neoforge-9.2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/L1FFB418/versions/16E77KJc/yamlconfig-neoforge-9.2.0.jar"
+hash-format = "sha512"
+hash = "97e5d761ead78331c911540f2aa12fe728809b4392200ed2b8cff89287b706f3a0d679d36c4e5fef0a462cba88a2743984269d52cb0a02df7a53f8b6a196aaee"
+
+[update]
+[update.modrinth]
+mod-id = "L1FFB418"
+version = "16E77KJc"

@@ -1,0 +1,13 @@
+name = "Knot"
+filename = "knot-neoforge-core-9.3.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/V9WxBDCZ/versions/MREFi2lJ/knot-neoforge-core-9.3.2.jar"
+hash-format = "sha512"
+hash = "638188761f83ac9edb7c5bad055a525521e3a6d0d2bfc4c03bbbaed3b6f486e4d6d0f1a689d76a7cd1e2360f6d092889767e9ddcc0057973988320d7f870ce40"
+
+[update]
+[update.modrinth]
+mod-id = "V9WxBDCZ"
+version = "MREFi2lJ"

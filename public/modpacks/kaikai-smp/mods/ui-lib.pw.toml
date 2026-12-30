@@ -1,0 +1,13 @@
+name = "UI Lib"
+filename = "uilib-neoforge-9.1.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/AOEDs9Al/versions/cT5iuWIS/uilib-neoforge-9.1.1.jar"
+hash-format = "sha512"
+hash = "3ddfd18c04b4fd1b1f05fe9a255a1fe2f42ac4e704f60af6a7adc9fe61e0559ad57fcec173883e5f68057086f55129a32e9a51b865f623e706d30393ccf668b8"
+
+[update]
+[update.modrinth]
+mod-id = "AOEDs9Al"
+version = "cT5iuWIS"
