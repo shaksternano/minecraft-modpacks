@@ -301,7 +301,7 @@ metafile = true
 
 [[files]]
 file = "mods/better-end-cities-better-end.pw.toml"
-hash = "66348e2a8fb39a086e64be85d7d4b01b68d72464ed1d50089dd30078cf92fa8b"
+hash = "c69e82907697da4787e1fe03fc1ec35f75bdbb451c7453fe0b267da3706a3949"
 metafile = true
 
 [[files]]
@@ -1011,7 +1011,7 @@ metafile = true
 
 [[files]]
 file = "mods/terralith.pw.toml"
-hash = "da7ee99189ad35aac094919fe33cac647d98533b23c228f10d4811f08989e2b8"
+hash = "81c5c05f9ed4c07b9f027ff6c421939bb04e476075091f135d34aaa05af1f950"
 metafile = true
 
 [[files]]
