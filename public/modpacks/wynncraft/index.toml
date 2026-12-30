@@ -322,7 +322,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "f364c78305fff2b26eca546f14ae7093743555a6f0a0a4984e88ff7d37c745a3"
+hash = "39e3ce86c80be635b2ef5a27e497a334095333532d79592733c114c804276cdc"
 
 [[files]]
 file = "resourcepacks/3d_models_1.21.zip"

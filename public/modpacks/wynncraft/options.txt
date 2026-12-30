@@ -63,7 +63,7 @@ damageTiltStrength:1.0
 highContrast:false
 highContrastBlockOutline:false
 narratorHotkey:true
-resourcePacks:["vanilla","file/vanilla_tweaks_resource_pack_1.21.zip","file/3d_models_1.21.zip","file/enchantment_textures_pack_1.21.zip","continuity:default","continuity:glass_pane_culling_fix"]
+resourcePacks:["vanilla","file/vanilla_tweaks_resource_pack_1.21.zip","file/3d_models_1.21.zip","file/enchantment_textures_pack_1.21.zip","continuity:default","continuity:glass_pane_culling_fix","wynntils_preloaded/8d65d6d591d1214728fef8bd5ada6a9161e27f98"]
 incompatibleResourcePacks:[]
 lastServer:
 lang:en_gb
@@ -217,10 +217,14 @@ key_wynntils.keybind.minimapZoomIn:key.keyboard.equal
 key_wynntils.keybind.minimapZoomOut:key.keyboard.minus
 key_wynntils.keybind.toggleStopwatch:key.keyboard.keypad.0
 key_wynntils.keybind.resetStopwatch:key.keyboard.keypad.decimal
-key_wynntils.keybind.openPartyManagement:key.keyboard.o
 key_wynntils.keybind.viewPlayer:key.mouse.middle
+key_wynntils.keybind.openPartyManagement:key.keyboard.o
 key_wynntils.keybind.holdToCompare:key.keyboard.keypad.enter
 key_wynntils.keybind.selectForComparing:key.keyboard.keypad.add
+key_wynntils.keybind.showIdentificationRange:key.keyboard.left.shift
+key_wynntils.keybind.showIdentificationReroll:key.keyboard.left.control
+key_wynntils.keybind.showWeightDistribution:key.keyboard.left.shift
+key_wynntils.keybind.showWeightContribution:key.keyboard.left.control
 key_wynntils.keybind.quickSearchTradeMarket:key.mouse.middle
 key_wynntils.keybind.openTerritoryMenu:key.keyboard.u
 key_wynntils.keybind.openContentBook:key.keyboard.unknown
